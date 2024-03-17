@@ -1,1 +1,1 @@
-a
+O SaveContainer é um Scriptable Object que serve apenas para guardar um SaveData.
