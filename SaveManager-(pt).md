@@ -46,5 +46,30 @@ Depois da hash ser gerada e salva, a função ShuffleBytes() da classe SaveInteg
 
 Após o embaralhamento, um laço for é criado fazendo separar os bytes por espaços, em seguida é criado uma nova instância do BinaryWriter dando o FileStream como parâmetro, depois escrevendo os bytes separados em binário. No fim, o evento OnSaveSuccess é chamado.
 
-Se caso houver algum erro, no catch será chamado o evento OnSaveError passando o Exeception como parâmetro.
+Se caso houver algum erro, no bloco catch será chamado o evento OnSaveError passando o Exeception como parâmetro.
 
+***
+
+## Funcionamento do método Load()
+
+Quando o método Load() for chamado de algum outro script, ele começará dando invoke no Action OnStartLoad.
+
+#### Se a proteção dos dados estiver desativada
+Ele irá instanciar um novo StreamReader passando como parâmetro o caminho do save, em seguida, ele lê o arquivo e armazena em uma string.
+
+#### Se a proteção dos dados estiver ativada
+Ele irá criar uma nova instância de um FileStream, passando como parâmetro o caminho do save, e o segundo parâmetro sendo um FileMode.Open.
+
+Depois uma nova instância do BinaryReader é criada, passando como parâmetro o FileStream instanciado anteriormente, e lendo o save que foi salvo em binário anteriormente.
+
+Após a leitura, os bytes que estão separados passam por um laço foreach onde é usado o método Split() para pegar os bytes que foram divididos por espaços, em seguida ir incrementando numa lista de bytes.
+
+Depois dos bytes serem passados pra uma lista de bytes, eles são desembaralhados com a seed que você definiu.
+
+Os dados foram carregados, e em seguida, ele gera uma hash desses dados carregados e carrega a hash anterior usando um StreamReader.
+
+As duas hashes são comparadas e se as duas estiverem iguais o algoritmo carrega com sucesso, se não estiverem iguais ou não haver a hash, o algoritmo retorna um Exception e não permite o carregamento do save.
+
+Após todo esse processo, é usado o método FromJson<SaveData>() do JsonUtility para converter os dados em JSON para a classe SaveData, em seguida atribuindo os valores no SaveContainer e chamando o Action OnLoadSuccess.
+
+Caso ocorra algum erro, o evento OnLoadError é chamado passando o Exception como parâmetro.
