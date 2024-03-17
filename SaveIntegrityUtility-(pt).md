@@ -20,8 +20,42 @@ D C A B E
 
 3 2 0 1 4
 
-## public static List<byte> UnshuffleBytes(List<byte> shuffledBytes, int seed)
+## public static List\<byte\> UnshuffleBytes(List\<byte\> shuffledBytes, int seed)
 * **originalBytes**: Lista dos bytes originais a serem embaralhados.
 * **seed**: Semente que foi usada no gerador de números aleatórios.
 
-Esse método desembaralha os bytes de acordo com a seed usada no embaralhamento. Se uma outra seed for usada, o desembaralhamento não terá sucesso.
+Esse método desembaralha os bytes de acordo com a seed usada no embaralhamento. Se uma outra seed for usada, o desembaralhamento retornará a ordem errada.
+
+## public static string GetStringHash(string content, string salt)
+* **content**: Conteúdo a ser gerado uma hash.
+* **salt**: "Sal" a ser adicionado ao conteúdo.
+
+Esse método retorna a hash do conteúdo junto com um "sal", deixando a hash mais única e dificultando a injeção de uma hash.
+
+## private static List\<int\> GetOrder(int bytesSize, int seed)
+* **bytesSize**: Quantidade de bytes.
+* **seed**: Semente a ser usada no gerador de números aleatórios.
+
+Esse método gera inicialmente uma lista de números possíveis com base na quantidade bytes, em seguida ele vai movendo a posição gerada pra uma nova lista de números.
+
+Exemplo: Posição gerada: 3
+
+**Antes**
+
+Lista de números possíveis
+
+0 1 2 3 4
+
+Nova lista
+
+? ? ? ? ?
+
+**Depois**
+
+Lista de números possíveis
+
+0 1 2 4
+
+Nova lista
+
+3 ? ? ? ?
