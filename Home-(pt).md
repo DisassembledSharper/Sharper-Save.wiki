@@ -1,1 +1,1 @@
-a
+Bem-vindo(a) a wiki! Aqui você poderá encontrar informações de como funciona o sistema de save.
