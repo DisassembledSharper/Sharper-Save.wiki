@@ -1,1 +1,1 @@
-Work in progress
+The SaveData class contains the save information. By default it has some sample data but it can be modified according to your needings. 
