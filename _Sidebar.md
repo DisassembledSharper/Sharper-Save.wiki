@@ -5,7 +5,7 @@
     - [SaveIntegrityUtility](https://github.com/DisassembledSharper/Sharper-Save/wiki/SaveIntegrityUtility-(pt))
     - [SaveData](https://github.com/DisassembledSharper/Sharper-Save/wiki/SaveData-(pt))
 
-# English (Work In Progress)
+# English
 * [Home](https://github.com/DisassembledSharper/Sharper-Save/wiki/Home-(en))
     - [SaveManager](https://github.com/DisassembledSharper/Sharper-Save/wiki/SaveManager-(en))
     - [SaveContainer](https://github.com/DisassembledSharper/Sharper-Save/wiki/SaveContainer-(en))
