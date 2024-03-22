@@ -21,7 +21,7 @@ D C A B E
 3 2 0 1 4
 
 ## public static List\<byte\> UnshuffleBytes(List\<byte\> shuffledBytes, int seed)
-* **originalBytes**: Lista dos bytes originais a serem embaralhados.
+* **originalBytes**: Lista dos bytes originais a serem deembaralhados.
 * **seed**: Semente que foi usada no gerador de números aleatórios.
 
 Esse método desembaralha os bytes de acordo com a seed usada no embaralhamento. Se uma outra seed for usada, o desembaralhamento retornará a ordem errada.
