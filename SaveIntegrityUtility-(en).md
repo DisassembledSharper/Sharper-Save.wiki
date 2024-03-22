@@ -22,18 +22,19 @@ D C A B E
 
 ## public static List\<byte\> UnshuffleBytes(List\<byte\> shuffledBytes, int seed)
 * **shuffledBytes**: Bytes list to unshuffle.
-* **seed**: Seed that was used in the random number generator.
+* **seed**: Seed used in the random number generator.
 
-Esse método desembaralha os bytes de acordo com a seed usada no embaralhamento. Se uma outra seed for usada, o desembaralhamento retornará a ordem errada.
+This method unshuffles the bytes according to the seed used in the shuffling. If another seed is used, the unshuffling will return the wrong order.
+
 
 ## public static string GetStringHash(string content, string salt)
-* **content**: Conteúdo a ser gerado uma hash.
-* **salt**: "Sal" a ser adicionado ao conteúdo.
+* **content**: Content to generate a hash.
+* **salt**: "Salt" to add in the content.
 
-Esse método retorna a hash do conteúdo junto com um "sal", deixando a hash mais única e dificultando a injeção de uma hash.
+This method returns a hash of the content with a "salt", making the hash more unique and difficulting a hash injection.
 
 ## private static List\<int\> GetOrder(int bytesSize, int seed)
-* **bytesSize**: Quantidade de bytes.
-* **seed**: Semente a ser usada no gerador de números aleatórios.
+* **bytesSize**: List bytes size.
+* **seed**: Seed to be used in the random number generator.
 
-Esse método gera inicialmente uma lista de números possíveis com base na quantidade bytes, em seguida ele vai movendo a posição gerada pra uma nova lista de números através de um laço de repetição while.
+This methods starts generating a possible numbers list based in the bytes amount, then it moves the generated position to a new numbers list through a while loop.
