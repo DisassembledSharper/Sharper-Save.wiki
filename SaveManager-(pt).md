@@ -34,7 +34,7 @@ O SaveManager contém alguns eventos do tipo Action, tendo possibilidade de atri
 
 Quando o método Save() for chamado de algum outro script, ele começará dando invoke no Action OnStartSave, depois verificando se nome ou extensão do arquivo de save fornecido por você não estão vazios, se estiverem, retorna um Exception.
 
-Depois da verificação, os dados contidos na classe SaveData dentro do SaveContainer serão convertidos em JSON, utilizando o método ToJson() da classe JsonUtility da própria Unity. Em seguida, criando uma instãncia de um FileStream, usando o caminho escolhido por você e usando o FileMode.Create.
+Depois da verificação, os dados contidos na classe SaveData dentro do SaveContainer serão convertidos em JSON, utilizando o método ToJson() da classe JsonUtility da própria Unity. Em seguida, criando uma instância de um FileStream, usando o caminho escolhido por você e usando o FileMode.Create.
 
 #### Se a proteção dos dados estiver desativada
 Ele criará uma nova instância de um StreamWriter passando o FileStream criado anteriormente como parâmetro, depois escrevendo o JSON no arquivo.
